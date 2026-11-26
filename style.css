@@ -1,0 +1,399 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400&display=swap');
+
+/* ─── Base ─────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Background (injected by common.js) ───────────── */
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.background::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #FFAF7B, #D76D77, #3A1C71, #FFAF7B, #D76D77, #3A1C71);
+  background-size: 400% 400%;
+  animation: gradMove 12s linear infinite;
+}
+
+@keyframes gradMove {
+  from { background-position: 0% 0%; }
+  to   { background-position: 100% 100%; }
+}
+
+.background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/media/pattern.png');
+  background-size: 1920px 1080px;
+  animation: patternMove 50s linear infinite;
+  mix-blend-mode: exclusion;
+}
+
+@keyframes patternMove {
+  from { background-position: 0 0; }
+  to   { background-position: -1920px -1080px; }
+}
+
+/* ─── Default page content area ────────────────────── */
+
+main, .content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 7rem 2rem 5rem;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #f0eaf8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── Scroll reveal ─────────────────────────────────── */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Display title ─────────────────────────────────── */
+
+.display {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ffffff 0%, #c8a0f0 50%, #f9a8d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Headings ──────────────────────────────────────── */
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, #ffffff 30%, #c8a0f0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 2.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #c8a0f0, transparent);
+  transition: width 0.4s ease;
+}
+
+h2:hover::after {
+  width: 100%;
+}
+
+h3 {
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: rgba(240, 234, 248, 0.9);
+}
+
+h4 {
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+h5 {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+h6 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.7;
+}
+
+/* ─── Body text ─────────────────────────────────────── */
+
+p {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 68ch;
+  color: rgba(240, 234, 248, 0.82);
+}
+
+p + p {
+  margin-top: 1em;
+}
+
+/* ─── Lead ──────────────────────────────────────────── */
+
+.lead {
+  font-size: 1.25rem;
+  font-weight: 300;
+  line-height: 1.65;
+  font-style: italic;
+  color: rgba(200, 160, 240, 0.9);
+}
+
+/* ─── Labels & captions ─────────────────────────────── */
+
+.label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c8a0f0;
+  border: 1px solid rgba(200, 160, 240, 0.3);
+  border-radius: 999px;
+  padding: 0.2em 0.85em;
+  margin-bottom: 0.75rem;
+  background: rgba(200, 160, 240, 0.08);
+}
+
+figcaption, caption {
+  font-size: 0.8rem;
+  font-weight: 300;
+  font-style: italic;
+  opacity: 0.65;
+  margin-top: 0.5em;
+}
+
+/* ─── Inline elements ───────────────────────────────── */
+
+strong, b { font-weight: 700; color: #fff; }
+em, i     { font-style: italic; font-weight: 300; color: #c8a0f0; }
+
+a {
+  color: #d8b4fe;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.2s;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 0;
+  height: 1px;
+  background: #d8b4fe;
+  transition: width 0.25s ease;
+}
+
+a:hover { color: #fff; }
+a:hover::after { width: 100%; }
+
+/* ─── Blockquote ────────────────────────────────────── */
+
+blockquote {
+  font-size: 1.15rem;
+  font-weight: 200;
+  font-style: italic;
+  line-height: 1.7;
+  border-left: 3px solid rgba(200, 160, 240, 0.5);
+  padding: 0.75rem 0 0.75rem 1.5rem;
+  margin: 1.5rem 0;
+  color: rgba(240, 234, 248, 0.75);
+  background: rgba(200, 160, 240, 0.04);
+  border-radius: 0 8px 8px 0;
+}
+
+/* ─── Code ──────────────────────────────────────────── */
+
+code, pre {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.88em;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(200, 160, 240, 0.15);
+  border-radius: 6px;
+}
+
+code {
+  padding: 0.15em 0.5em;
+  color: #e2b4fe;
+}
+
+pre {
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  line-height: 1.6;
+}
+
+/* ─── Navbar ────────────────────────────────────────── */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  height: 64px;
+  background: rgba(20, 10, 35, 0.45);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid rgba(200, 160, 240, 0.12);
+  transition: background 0.3s;
+}
+
+.navbar:hover {
+  background: rgba(20, 10, 35, 0.6);
+}
+
+/* shimmer brand */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.navbar-brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  background: linear-gradient(90deg, #f0eaf8 30%, #c8a0f0 50%, #f9a8d4 65%, #f0eaf8 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.navbar-links a {
+  font-size: 0.875rem;
+  font-weight: 400;
+  text-decoration: none;
+  color: rgba(240, 234, 248, 0.65);
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.navbar-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #c8a0f0, #f9a8d4);
+  transition: width 0.25s ease;
+}
+
+.navbar-links a:hover {
+  color: #fff;
+}
+
+.navbar-links a:hover::after,
+.navbar-links a.active::after {
+  width: 100%;
+}
+
+.navbar-links a.active {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ─── Vertical rhythm helpers ───────────────────────── */
+
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+h1:first-child,
+h2:first-child,
+h3:first-child {
+  margin-top: 0;
+}
+
+/* ─── Selection ─────────────────────────────────────── */
+
+::selection {
+  background: rgba(200, 160, 240, 0.35);
+  color: #fff;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 160, 240, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 160, 240, 0.55);
+}
