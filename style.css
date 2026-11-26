@@ -1,4 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400&display=swap');
+/* Fonts are loaded with <link> tags in each page's <head> (faster than @import) */
+
+:root {
+  --text:   #f0eaf8;
+  --accent: #c8a0f0;
+  --pink:   #f9a8d4;
+  --link:   #d8b4fe;
+  --panel:  rgba(20, 10, 35, 0.62);
+  --nav-h:  64px;
+}
 
 /* ─── Base ─────────────────────────────────────────── */
 
@@ -8,81 +17,107 @@
   padding: 0;
 }
 
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  background: #3A1C71; /* shown before the animated background loads */
+}
+
+body {
+  font-family: 'Prompt', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
 /* ─── Background (injected by common.js) ───────────── */
+/* Both layers animate with transform (GPU-friendly) instead of background-position. */
 
 .background {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  overflow: hidden;
 }
 
 .background::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #FFAF7B, #D76D77, #3A1C71, #FFAF7B, #D76D77, #3A1C71);
-  background-size: 400% 400%;
-  animation: gradMove 12s linear infinite;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(135deg, #FFAF7B, #D76D77, #3A1C71, #FFAF7B, #D76D77, #3A1C71, #FFAF7B);
+  will-change: transform;
+  animation: gradMove 16s linear infinite;
 }
 
+/* Moving by half the layer = exactly one gradient period, so the loop is seamless */
 @keyframes gradMove {
-  from { background-position: 0% 0%; }
-  to   { background-position: 100% 100%; }
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, -50%, 0); }
 }
 
 .background::after {
   content: '';
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: calc(100% + 1920px);
+  height: calc(100% + 1080px);
   background-image: url('/media/pattern.png');
   background-size: 1920px 1080px;
-  animation: patternMove 50s linear infinite;
   mix-blend-mode: exclusion;
+  will-change: transform;
+  animation: patternMove 50s linear infinite;
 }
 
+/* Moving by exactly one tile keeps the pattern seamless */
 @keyframes patternMove {
-  from { background-position: 0 0; }
-  to   { background-position: -1920px -1080px; }
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-1920px, -1080px, 0); }
 }
 
 /* ─── Default page content area ────────────────────── */
+/* A dark translucent panel keeps text readable over the bright gradient. */
 
 main, .content {
   position: relative;
   z-index: 1;
-  min-height: 100vh;
-  padding: 7rem 2rem 5rem;
-  max-width: 860px;
-  margin: 0 auto;
+  width: min(860px, calc(100% - 2rem));
+  margin: calc(var(--nav-h) + 2rem) auto 3rem;
+  min-height: calc(100vh - var(--nav-h) - 5rem);
+  padding: 2.75rem 2.75rem 3.5rem;
+  background: var(--panel);
+  border: 1px solid rgba(200, 160, 240, 0.14);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(10, 4, 20, 0.35);
 }
 
-html {
-  font-size: 16px;
-  -webkit-font-smoothing: antialiased;
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: 'Prompt', sans-serif;
-  font-weight: 400;
-  font-size: 1rem;
-  line-height: 1.7;
-  color: #f0eaf8;
-  min-height: 100vh;
-  overflow-x: hidden;
+@media (max-width: 640px) {
+  main, .content {
+    margin-top: calc(var(--nav-h) + 1rem);
+    padding: 1.75rem 1.4rem 2.5rem;
+    border-radius: 16px;
+  }
 }
 
 /* ─── Scroll reveal ─────────────────────────────────── */
+/* Only hidden when JS is running, so the page never ends up blank without it. */
 
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
               transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal.visible {
+.js .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -176,11 +211,18 @@ p {
   font-weight: 300;
   line-height: 1.8;
   max-width: 68ch;
-  color: rgba(240, 234, 248, 0.82);
+  color: rgba(240, 234, 248, 0.88);
 }
 
 p + p {
   margin-top: 1em;
+}
+
+ul.list {
+  padding-left: 1.25rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(240, 234, 248, 0.88);
 }
 
 /* ─── Lead ──────────────────────────────────────────── */
@@ -190,7 +232,7 @@ p + p {
   font-weight: 300;
   line-height: 1.65;
   font-style: italic;
-  color: rgba(200, 160, 240, 0.9);
+  color: rgba(216, 180, 254, 0.95);
 }
 
 /* ─── Labels & captions ─────────────────────────────── */
@@ -223,7 +265,7 @@ strong, b { font-weight: 700; color: #fff; }
 em, i     { font-style: italic; font-weight: 300; color: #c8a0f0; }
 
 a {
-  color: #d8b4fe;
+  color: var(--link);
   text-decoration: none;
   position: relative;
   transition: color 0.2s;
@@ -236,12 +278,19 @@ a::after {
   bottom: -1px;
   width: 0;
   height: 1px;
-  background: #d8b4fe;
+  background: var(--link);
   transition: width 0.25s ease;
 }
 
 a:hover { color: #fff; }
 a:hover::after { width: 100%; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
 
 /* ─── Blockquote ────────────────────────────────────── */
 
@@ -253,7 +302,7 @@ blockquote {
   border-left: 3px solid rgba(200, 160, 240, 0.5);
   padding: 0.75rem 0 0.75rem 1.5rem;
   margin: 1.5rem 0;
-  color: rgba(240, 234, 248, 0.75);
+  color: rgba(240, 234, 248, 0.8);
   background: rgba(200, 160, 240, 0.04);
   border-radius: 0 8px 8px 0;
 }
@@ -279,6 +328,39 @@ pre {
   line-height: 1.6;
 }
 
+/* ─── Project cards (used on projects.html) ─────────── */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.card {
+  padding: 1.25rem 1.4rem;
+  background: rgba(200, 160, 240, 0.06);
+  border: 1px solid rgba(200, 160, 240, 0.18);
+  border-radius: 14px;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(200, 160, 240, 0.45);
+  background: rgba(200, 160, 240, 0.1);
+}
+
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 0.4rem;
+}
+
+.card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
 /* ─── Navbar ────────────────────────────────────────── */
 
 .navbar {
@@ -291,16 +373,22 @@ pre {
   align-items: center;
   justify-content: space-between;
   padding: 0 2.5rem;
-  height: 64px;
-  background: rgba(20, 10, 35, 0.45);
+  height: var(--nav-h);
+  background: rgba(20, 10, 35, 0.55);
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   border-bottom: 1px solid rgba(200, 160, 240, 0.12);
   transition: background 0.3s;
+  animation: navIn 0.4s ease both;
+}
+
+@keyframes navIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 .navbar:hover {
-  background: rgba(20, 10, 35, 0.6);
+  background: rgba(20, 10, 35, 0.7);
 }
 
 /* shimmer brand */
@@ -322,6 +410,9 @@ pre {
   animation: shimmer 4s linear infinite;
 }
 
+/* the global link underline shouldn't appear on the brand */
+.navbar-brand::after { display: none; }
+
 .navbar-links {
   display: flex;
   align-items: center;
@@ -333,7 +424,7 @@ pre {
   font-size: 0.875rem;
   font-weight: 400;
   text-decoration: none;
-  color: rgba(240, 234, 248, 0.65);
+  color: rgba(240, 234, 248, 0.7);
   letter-spacing: 0.02em;
   transition: color 0.2s;
   position: relative;
@@ -366,6 +457,64 @@ pre {
   font-weight: 600;
 }
 
+/* hamburger button — only visible on small screens */
+.navbar-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--text);
+  background: none;
+  border: 1px solid rgba(200, 160, 240, 0.3);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    padding: 0 1.25rem;
+  }
+
+  .navbar-toggle {
+    display: inline-flex;
+  }
+
+  .navbar-links {
+    display: none;
+    position: absolute;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0.5rem 1.25rem 1rem;
+    background: rgba(20, 10, 35, 0.94);
+    border-bottom: 1px solid rgba(200, 160, 240, 0.15);
+  }
+
+  .navbar.open .navbar-links {
+    display: flex;
+  }
+
+  .navbar-links li {
+    width: 100%;
+  }
+
+  .navbar-links a {
+    display: block;
+    padding: 0.8rem 0;
+    font-size: 1rem;
+  }
+
+  .navbar-links a::after {
+    bottom: 0.4rem;
+  }
+}
+
 /* ─── Vertical rhythm helpers ───────────────────────── */
 
 h1, h2, h3, h4, h5, h6 {
@@ -373,9 +522,10 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 0.75rem;
 }
 
-h1:first-child,
-h2:first-child,
-h3:first-child {
+/* first heading in the panel, or a heading right after the .label pill */
+main > :first-child,
+.content > :first-child,
+.label + h1 {
   margin-top: 0;
 }
 
@@ -396,4 +546,29 @@ h3:first-child {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(200, 160, 240, 0.55);
+}
+
+/* ─── Reduced motion ────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .background::before,
+  .background::after,
+  .navbar,
+  .navbar-brand {
+    animation: none;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card,
+  h2::after,
+  a::after {
+    transition: none;
+  }
 }
